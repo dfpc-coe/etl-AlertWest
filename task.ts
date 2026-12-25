@@ -45,6 +45,8 @@ export default class Task extends ETL {
     static flow = [ DataFlowType.Incoming ];
     static invocation = [ InvocationType.Schedule ];
 
+    safeUrlAllow: string[] = [];
+
     async schema(
         type: SchemaType = SchemaType.Input,
         flow: DataFlowType = DataFlowType.Incoming
@@ -62,6 +64,7 @@ export default class Task extends ETL {
 
         const api = new AlertWest({
             url: env.BaseURL,
+            allow: this.safeUrlAllow,
             debug: env.DEBUG
         });
 

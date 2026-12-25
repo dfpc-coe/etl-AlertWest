@@ -122,6 +122,7 @@ async function run(api: Mock, environment: Record<string, unknown>, ephemeral: R
     task.fetchLayer = async () => layer;
     // @ts-expect-error private in base
     task.layer = layer;
+    task.safeUrlAllow = [api.base];
 
     await task.control();
 

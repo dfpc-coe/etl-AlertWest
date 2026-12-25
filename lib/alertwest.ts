@@ -76,17 +76,21 @@ export type CameraData = {
 };
 
 export type AlertWestOptions = {
+    /** Origins exempt from the SSRF checks - never taken from Layer config */
+    allow?: string[];
     url?: string;
     debug?: boolean;
 };
 
 export default class AlertWest {
     base: URL;
+    allow: string[];
     debug: boolean;
 
     constructor(opts: AlertWestOptions = {}) {
         const url = opts.url || DEFAULT_URL;
         this.base = new URL(url.endsWith('/') ? url : `${url}/`);
+        this.allow = opts.allow ?? [];
         this.debug = opts.debug ?? false;
     }
 
@@ -98,7 +102,7 @@ export default class AlertWest {
             headers: {
                 Accept: 'application/json'
             },
-            safeUrlAllow: [this.base.origin]
+            safeUrlAllow: this.allow
         });
 
         if (!res.ok) {
